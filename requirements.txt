@@ -1,0 +1,34 @@
+# Core PyTorch + Hugging Face (low-resource friendly)
+torch>=2.4.0
+transformers>=4.45.0
+datasets>=2.21.0
+peft>=0.12.0
+accelerate>=0.34.0
+trl>=0.10.0
+bitsandbytes>=0.43.0
+
+# Audio & transcription
+openai-whisper
+sounddevice
+numpy
+scipy
+
+# Archive Scanner (video OCR + LlamaIndex)
+paddleocr
+opencv-python
+Pillow
+llama-index
+llama-index-core
+llama-index-embeddings-huggingface
+
+# Data & utils
+pandas
+tqdm
+requests
+python-dotenv
+pydantic
+langdetect
+pyyaml
+pdfplumber
+pymupdf
+sentencepiece

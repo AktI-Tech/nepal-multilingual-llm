@@ -1,0 +1,8 @@
+[project]
+name = "nepal-multilingual-llm"
+version = "0.1.0"
+description = "Nepal's comprehensive multilingual LLM project — Nepali, Maithili, Newar, Tibetan, Tamang, Tharu, Magar, Kiranti, Rajbanshi + legal-tech tools"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "AKT Tech", email = "akttechpublishing@gmail.com"}]
