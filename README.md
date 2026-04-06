@@ -34,3 +34,4 @@ Special emphasis on:
 Made with ❤️ in Kathmandu by **AKT Tech** (@AKTAI_Nepal)
 
 Star ⭐ this repo if you believe in linguistic justice, cultural preservation, and Himalayan AI innovation!
+*linguistic justice does not mean having legal process in multiple languages... legal languages and process will still be all NEPALI. 
