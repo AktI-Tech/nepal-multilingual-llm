@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nepal Oral Languages — Open Backbone</title>
+    <meta
+      name="description"
+      content="Open infrastructure for mother-tongue practice and intergenerational recording in Nepal. Learn, record with guardians, community-owned data rights."
+    />
+    <meta name="theme-color" content="#0F766E" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="canonical" href="https://akti-tech.github.io/nepal-multilingual-llm/" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href="./">Nepal Oral Languages</a>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#how">How it works</a>
+          <a href="#app">App</a>
+          <a href="#data">Open data</a>
+          <a href="#partners">Partners</a>
+          <a href="#contribute">Contribute</a>
+          <a
+            class="btn btn-sm"
+            href="https://github.com/AktI-Tech/nepal-multilingual-llm"
+            >GitHub</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <p class="eyebrow">Open backbone · Nepal · Mother tongues</p>
+        <h1>
+          Practice oral languages.<br />
+          Record with guardians.<br />
+          Keep communities in control.
+        </h1>
+        <p class="lede">
+          A long-term, open-source program to help Nepal’s spoken languages stay
+          alive — starting with a mobile training app where young people learn
+          and document speech, including with parents and grandparents.
+        </p>
+        <div class="hero-actions">
+          <a
+            class="btn"
+            href="https://github.com/AktI-Tech/nepal-multilingual-llm"
+            >View on GitHub</a
+          >
+          <a
+            class="btn btn-ghost"
+            href="https://huggingface.co/AkAiNp"
+            >Hugging Face datasets</a
+          >
+        </div>
+        <p class="pill-row">
+          <span class="pill">Learn ↔ Contribute ↔ Transmit</span>
+          <span class="pill">Private by default</span>
+          <span class="pill">Partner-gated languages</span>
+        </p>
+      </section>
+
+      <section id="about" class="wrap section">
+        <h2>Why this exists</h2>
+        <div class="grid-2">
+          <div>
+            <p>
+              Nepal has well over a hundred mother tongues. Many are spoken far
+              more than written. Young people move toward Nepali and English;
+              elders hold the deepest fluency. Documentation projects and NGOs
+              often rebuild tools from scratch every grant cycle.
+            </p>
+            <p>
+              We are building <strong>shared rails</strong>: offline-friendly
+              mobile practice, consented self- and guardian recording, dialect
+              and origin notes, and open publication only when communities
+              choose it.
+            </p>
+          </div>
+          <div class="card callout">
+            <h3>Not extractive AI</h3>
+            <p>
+              Open <em>software</em> does not mean every voice recording is
+              free to scrape. Clips default to <strong>private</strong>. Open
+              and research tiers require explicit choice and steward oversight.
+              Family stories are not a public feed.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" class="wrap section">
+        <h2>How it works</h2>
+        <div class="cards-3">
+          <article class="card">
+            <h3>1. Train</h3>
+            <p>
+              Listen and speak practice with meaning in Nepali and English.
+              Phrasebooks stay usable offline. Real language tracks unlock with
+              community partners — not empty marketing lists.
+            </p>
+          </article>
+          <article class="card">
+            <h3>2. Record with guardians</h3>
+            <p>
+              Young people operate the phone; elders speak. Dual consent is
+              required. Speakers choose private, research, or open use.
+              Refusal is always allowed.
+            </p>
+          </article>
+          <article class="card">
+            <h3>3. Publish carefully</h3>
+            <p>
+              Only steward-approved open material goes to public Hugging Face
+              packs. Research speech can be gated. Private vault material stays
+              off the public internet.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="app" class="wrap section">
+        <h2>Mobile app (early)</h2>
+        <p>
+          <strong>Nepal Oral Train</strong> is an Expo app in active
+          development. Today it ships a <em>demo</em> language track so anyone
+          can try lessons, consent flows, self-record, and guardian sessions
+          without a real community partner.
+        </p>
+        <ul class="checklist">
+          <li>Demo lesson + phrasebook + language origin screen</li>
+          <li>Operator consent (saved on device)</li>
+          <li>Self-record with license choice</li>
+          <li>Guardian dual-consent session</li>
+          <li>Local queue (no automatic cloud upload yet)</li>
+        </ul>
+        <p>
+          Source:
+          <a
+            href="https://github.com/AktI-Tech/nepal-multilingual-llm/tree/main/apps/train"
+            ><code>apps/train</code></a
+          >
+          on GitHub. Run from that folder with Expo Go after
+          <code>npm install</code> and <code>npm start</code>.
+        </p>
+        <p class="note">
+          Phone crashes during early previews are being hardened (navigation
+          safety, permissions). Prefer a development build or latest main
+          branch over stale QR links.
+        </p>
+      </section>
+
+      <section id="data" class="wrap section">
+        <h2>Open data on Hugging Face</h2>
+        <p>
+          Public and research artifacts publish under
+          <a href="https://huggingface.co/AkAiNp">AkAiNp</a> — not from every
+          phone upload.
+        </p>
+        <div class="cards-3">
+          <article class="card">
+            <h3>Demo</h3>
+            <p>Synthetic fixtures for tools and UI. Never real speakers.</p>
+            <a href="https://huggingface.co/datasets/AkAiNp/nepal-oral-demo"
+              >nepal-oral-demo →</a
+            >
+          </article>
+          <article class="card">
+            <h3>Open packs</h3>
+            <p>
+              Educational packs and seed audio after steward publish (starts
+              empty).
+            </p>
+            <a
+              href="https://huggingface.co/datasets/AkAiNp/nepal-oral-packs-open"
+              >nepal-oral-packs-open →</a
+            >
+          </article>
+          <article class="card">
+            <h3>Research (gated)</h3>
+            <p>
+              Research-licensed speech only. Access requests and partner terms.
+            </p>
+            <a
+              href="https://huggingface.co/datasets/AkAiNp/nepal-oral-speech-research"
+              >nepal-oral-speech-research →</a
+            >
+          </article>
+        </div>
+      </section>
+
+      <section id="partners" class="wrap section">
+        <h2>For NGOs &amp; language communities</h2>
+        <p>
+          You bring trust, seed phrases, and a named steward. We bring open
+          mobile tooling, consent patterns, and pack standards so projects
+          outlive a single grant.
+        </p>
+        <ul class="checklist">
+          <li>Hosted track, self-host path (roadmap), or content-only partnership</li>
+          <li>Languages unlock with MoU-lite + seed content — not hard-coded hype</li>
+          <li>Youth–elder recording protocol designed for real homes</li>
+          <li>Metrics that matter: sessions, consent, pack quality — not vanity AI scores</li>
+        </ul>
+        <p>
+          Start a conversation via GitHub Issues on the repository, or contact
+          AKT Tech through the org listed on GitHub.
+        </p>
+      </section>
+
+      <section id="contribute" class="wrap section">
+        <h2>Contribute</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Code &amp; design</h3>
+            <p>
+              Help with the Expo app, packaging, accessibility, and offline UX.
+              Read <code>CONTRIBUTING.md</code> on GitHub. Do not open PRs with
+              real community audio.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Community &amp; languages</h3>
+            <p>
+              Introduce stewards, review consent language translations, or
+              partner on a pilot track. Language content follows steward
+              process — not random dumps into git.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap section cta">
+        <h2>A decade-scale public good</h2>
+        <p>
+          Downstream speech models and multilingual tools only come after
+          consented corpora and community trust. Year one is the backbone:
+          practice, intergenerational capture, and open rails NGOs can share.
+        </p>
+        <a
+          class="btn"
+          href="https://github.com/AktI-Tech/nepal-multilingual-llm"
+          >Star &amp; follow on GitHub</a
+        >
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          MIT software · Community audio licensed separately · Built with care
+          by <strong>AKT Tech</strong> / AktI-Tech
+        </p>
+        <p class="fine">
+          <a href="https://github.com/AktI-Tech/nepal-multilingual-llm"
+            >Source</a
+          >
+          ·
+          <a href="https://huggingface.co/AkAiNp">Hugging Face</a>
+          ·
+          <a
+            href="https://github.com/AktI-Tech/nepal-multilingual-llm/blob/main/CODE_OF_CONDUCT.md"
+            >Code of Conduct</a
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

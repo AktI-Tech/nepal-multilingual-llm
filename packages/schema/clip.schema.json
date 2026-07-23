@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nepal-multilingual-llm.local/schema/clip.schema.json",
+  "title": "Clip",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "track_id",
+    "session_id",
+    "mode",
+    "license",
+    "consent_ids",
+    "audio",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string" },
+    "track_id": { "type": "string" },
+    "session_id": { "type": "string" },
+    "org_id": { "type": "string" },
+    "item_id": {
+      "type": ["string", "null"],
+      "description": "Lesson item prompt, if any"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["self", "guardian", "respeak", "translate", "teach", "story"]
+    },
+    "operator_token": { "type": "string" },
+    "speaker_token": { "type": "string" },
+    "consent_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "license": {
+      "type": "string",
+      "enum": ["private", "research", "open"]
+    },
+    "variety_id": { "type": ["string", "null"] },
+    "geo": {
+      "type": ["object", "null"],
+      "properties": {
+        "district": { "type": "string" },
+        "approx": { "type": "boolean", "default": true }
+      },
+      "additionalProperties": false
+    },
+    "audio": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string" },
+        "sha256": { "type": "string", "minLength": 64, "maxLength": 64 },
+        "duration_ms": { "type": "integer", "minimum": 0 },
+        "mime": { "type": "string", "default": "audio/m4a" }
+      },
+      "additionalProperties": false
+    },
+    "review_status": {
+      "type": "string",
+      "enum": ["pending", "approved", "rejected", "withdrawn"],
+      "default": "pending"
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

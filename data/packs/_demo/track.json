@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "id": "demo-himalayan",
+  "org_id": "demo-org",
+  "display_name": {
+    "en": "Demo Himalayan (fictional)",
+    "ne": "डेमो हिमाली (काल्पनिक)",
+    "endonym": "Demo"
+  },
+  "iso639_3": null,
+  "glottolog_id": null,
+  "family": "demo",
+  "varieties": [
+    {
+      "id": "demo-central",
+      "label": "Central (demo)",
+      "notes": "Fictional variety for UI testing only"
+    }
+  ],
+  "homelands": ["demo-district"],
+  "script_status": "provisional_devanagari",
+  "vitality_band": "demo",
+  "origin_summary": {
+    "en": "Fictional track for app development. Replace with a partner-gated real language track before any public learning launch.",
+    "ne": "यो ट्र्याक एप विकासका लागि मात्र हो। सार्वजनिक सिकाइ अघि साझेदारसहितको वास्तविक भाषा ट्र्याक राख्नुहोस्।"
+  },
+  "related_track_ids": [],
+  "status": "draft",
+  "steward_name": "AKT Tech (demo)",
+  "steward_contact": "demo@example.invalid"
+}
