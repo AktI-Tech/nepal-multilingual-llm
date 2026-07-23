@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "id": "demo-himalayan-core-v1",
+  "track_id": "demo-himalayan",
+  "version": "0.1.0",
+  "title": "Demo core phrases",
+  "description": "Tiny fictional pack so the training UI can be built without a real community partner. No real audio files are included.",
+  "item_ids": [
+    "demo-item-greeting",
+    "demo-item-water",
+    "demo-item-mother",
+    "demo-item-food",
+    "demo-item-thankyou"
+  ],
+  "default_item_license": "open",
+  "created_at": "2026-07-22T00:00:00Z",
+  "created_by": "platform"
+}

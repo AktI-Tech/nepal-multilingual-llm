@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Nepal Oral Train",
+    "slug": "nepal-multilingual-llm",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "nepal-oral-train",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Record mother-tongue speech for learning and consented documentation."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0F766E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "RECORD_AUDIO",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "predictiveBackGestureEnabled": false,
+      "package": "com.akttech.nepaloraltrain"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-asset",
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow Nepal Oral Train to record speech for learning and documentation."
+        }
+      ]
+    ],
+    "extra": {
+      "hfOrg": "AkAiNp",
+      "demoTrackOnly": true,
+      "eas": {
+        "projectId": "9638d936-13b9-4b27-9e1e-77b302cfda74"
+      }
+    },
+    "owner": "akaiteks-team"
+  }
+}

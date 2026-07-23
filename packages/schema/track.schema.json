@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nepal-multilingual-llm.local/schema/track.schema.json",
+  "title": "LanguageTrack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "org_id",
+    "display_name",
+    "family",
+    "script_status",
+    "status",
+    "steward_name"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+    "org_id": { "type": "string" },
+    "display_name": {
+      "type": "object",
+      "required": ["en"],
+      "properties": {
+        "en": { "type": "string" },
+        "ne": { "type": "string" },
+        "endonym": { "type": "string" }
+      },
+      "additionalProperties": { "type": "string" }
+    },
+    "iso639_3": { "type": ["string", "null"], "minLength": 3, "maxLength": 3 },
+    "glottolog_id": { "type": ["string", "null"] },
+    "family": {
+      "type": "string",
+      "enum": [
+        "indo-aryan",
+        "sino-tibetan",
+        "dravidian",
+        "austroasiatic",
+        "isolate",
+        "creole_mixed",
+        "sign",
+        "other",
+        "demo"
+      ]
+    },
+    "varieties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "homelands": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "District or region codes/names"
+    },
+    "script_status": {
+      "type": "string",
+      "enum": [
+        "oral_only",
+        "provisional_latin",
+        "provisional_devanagari",
+        "established_devanagari",
+        "established_other",
+        "multiple"
+      ]
+    },
+    "vitality_band": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "vigorous",
+        "threatened",
+        "shifting",
+        "moribund",
+        "nearly_extinct",
+        "demo"
+      ]
+    },
+    "origin_summary": {
+      "type": "object",
+      "properties": {
+        "en": { "type": "string" },
+        "ne": { "type": "string" }
+      },
+      "additionalProperties": { "type": "string" }
+    },
+    "related_track_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "pilot", "public", "archived"]
+    },
+    "steward_name": { "type": "string" },
+    "steward_contact": { "type": "string" }
+  }
+}

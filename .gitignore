@@ -1,10 +1,43 @@
 __pycache__/
 *.pyc
 .env
-.env.example
+.venv/
+venv/
+node_modules/
+.expo/
+dist/
+web-build/
+*.log
+apps/train/.expo/
+apps/**/dist/
+
+# Local secrets
+.env.local
+.env.*.local
+*.jks
+credentials.json
+
+# Expo / EAS local
+apps/train/.expo/
+apps/train/dist/
+
+# Large / sensitive data — never commit real community audio
 data/raw/*
 data/processed/*
 data/archive/*
+data/fieldwork/**
+!data/fieldwork/.gitkeep
+!data/packs/
+!data/packs/**
+data/legal/incidents/
+data/legal/executed/
+
 notebooks/.ipynb_checkpoints/
 models/
 wandb/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

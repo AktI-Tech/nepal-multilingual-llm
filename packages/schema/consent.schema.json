@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nepal-multilingual-llm.local/schema/consent.schema.json",
+  "title": "Consent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "role",
+    "consent_version",
+    "locale",
+    "granted",
+    "timestamp"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string" },
+    "role": {
+      "type": "string",
+      "enum": ["operator", "speaker"]
+    },
+    "subject_token": {
+      "type": "string",
+      "description": "Pseudonymous id for operator or speaker"
+    },
+    "consent_version": {
+      "type": "string",
+      "description": "Matches template version id, e.g. consent-speaker-guardian-2026-07-v1"
+    },
+    "locale": { "type": "string", "examples": ["en", "ne"] },
+    "granted": { "type": "boolean" },
+    "license_choice": {
+      "type": "string",
+      "enum": ["private", "research", "open"],
+      "description": "Required when role=speaker and granted=true"
+    },
+    "verbal_consent_clip_id": { "type": ["string", "null"] },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "app_version": { "type": "string" }
+  }
+}

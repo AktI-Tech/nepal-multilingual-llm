@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nepal-multilingual-llm.local/schema/pack.schema.json",
+  "title": "ContentPack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "track_id",
+    "version",
+    "title",
+    "item_ids",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string" },
+    "track_id": { "type": "string" },
+    "version": {
+      "type": "string",
+      "description": "Semver for the pack bundle",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "item_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "default_item_license": {
+      "type": "string",
+      "enum": ["private", "research", "open"]
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "created_by": { "type": "string" }
+  }
+}

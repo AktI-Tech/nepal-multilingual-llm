@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "id": "clip-demo-0001",
+  "track_id": "demo-himalayan",
+  "session_id": "sess-demo-0001",
+  "org_id": "demo-org",
+  "item_id": "demo-item-water",
+  "mode": "guardian",
+  "operator_token": "op-demo-youth-1",
+  "speaker_token": "sp-demo-elder-1",
+  "consent_ids": [
+    "consent-op-demo-1",
+    "consent-sp-demo-1"
+  ],
+  "license": "private",
+  "variety_id": "demo-central",
+  "geo": {
+    "district": "demo-district",
+    "approx": true
+  },
+  "audio": {
+    "path": "audio/clip-demo-0001.m4a",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "duration_ms": 2400,
+    "mime": "audio/m4a"
+  },
+  "review_status": "pending",
+  "created_at": "2026-07-22T12:00:00Z"
+}

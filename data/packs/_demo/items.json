@@ -1,0 +1,67 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "id": "demo-item-greeting",
+    "track_id": "demo-himalayan",
+    "kind": "phrase",
+    "meaning": { "en": "Hello", "ne": "नमस्ते" },
+    "provisional_text": "(demo greeting)",
+    "image_id": "img-greeting",
+    "seed_audio": null,
+    "tags": ["greeting", "core"],
+    "license": "open",
+    "sort_index": 1
+  },
+  {
+    "schema_version": "1.0.0",
+    "id": "demo-item-water",
+    "track_id": "demo-himalayan",
+    "kind": "word",
+    "meaning": { "en": "water", "ne": "पानी" },
+    "provisional_text": "(demo water)",
+    "image_id": "img-water",
+    "seed_audio": null,
+    "tags": ["swadesh", "daily"],
+    "license": "open",
+    "sort_index": 2
+  },
+  {
+    "schema_version": "1.0.0",
+    "id": "demo-item-mother",
+    "track_id": "demo-himalayan",
+    "kind": "word",
+    "meaning": { "en": "mother", "ne": "आमा" },
+    "provisional_text": "(demo mother)",
+    "image_id": "img-mother",
+    "seed_audio": null,
+    "tags": ["family"],
+    "license": "open",
+    "sort_index": 3
+  },
+  {
+    "schema_version": "1.0.0",
+    "id": "demo-item-food",
+    "track_id": "demo-himalayan",
+    "kind": "word",
+    "meaning": { "en": "food", "ne": "खाना" },
+    "provisional_text": "(demo food)",
+    "image_id": "img-food",
+    "seed_audio": null,
+    "tags": ["daily"],
+    "license": "open",
+    "sort_index": 4
+  },
+  {
+    "schema_version": "1.0.0",
+    "id": "demo-item-thankyou",
+    "track_id": "demo-himalayan",
+    "kind": "phrase",
+    "meaning": { "en": "Thank you", "ne": "धन्यवाद" },
+    "provisional_text": "(demo thank you)",
+    "image_id": "img-thanks",
+    "seed_audio": null,
+    "tags": ["greeting", "core"],
+    "license": "open",
+    "sort_index": 5
+  }
+]

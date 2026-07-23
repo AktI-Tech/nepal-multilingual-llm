@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nepal-multilingual-llm.local/schema/item.schema.json",
+  "title": "LessonItem",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "track_id", "kind", "meaning"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string" },
+    "track_id": { "type": "string" },
+    "kind": {
+      "type": "string",
+      "enum": ["word", "phrase", "sentence", "story_prompt", "picture_elicit"]
+    },
+    "meaning": {
+      "type": "object",
+      "required": ["en"],
+      "properties": {
+        "en": { "type": "string" },
+        "ne": { "type": "string" }
+      },
+      "additionalProperties": { "type": "string" }
+    },
+    "provisional_text": {
+      "type": "string",
+      "description": "Optional spelling; always treat as provisional unless pack says otherwise"
+    },
+    "image_id": { "type": ["string", "null"] },
+    "seed_audio": {
+      "type": ["object", "null"],
+      "required": ["path"],
+      "properties": {
+        "path": { "type": "string" },
+        "sha256": { "type": "string" },
+        "duration_ms": { "type": "integer", "minimum": 0 },
+        "speaker_role": {
+          "type": "string",
+          "enum": ["model", "community", "tts_placeholder", "none"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "license": {
+      "type": "string",
+      "enum": ["private", "research", "open"],
+      "default": "private"
+    },
+    "sort_index": { "type": "integer", "minimum": 0 }
+  }
+}
