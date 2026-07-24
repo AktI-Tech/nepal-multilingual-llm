@@ -8,6 +8,7 @@ from pathlib import Path
 
 from app.config import settings
 from app.models import ClipListItem, ClipMeta, ReviewStatus
+from app.storage import get_storage
 
 
 def _now() -> str:
@@ -27,12 +28,15 @@ def list_clips(
     review_status: ReviewStatus | None = None,
     license_filter: str | None = None,
     track_id: str | None = None,
+    org_id: str | None = None,
 ) -> list[ClipListItem]:
     items: list[ClipListItem] = []
     meta_dir = settings.data_dir / "meta"
     for path in sorted(meta_dir.glob("*.json"), reverse=True):
         raw = json.loads(path.read_text(encoding="utf-8"))
         meta = ClipMeta.model_validate(raw)
+        if org_id and meta.org_id != org_id:
+            continue
         if review_status and meta.review_status != review_status:
             continue
         if license_filter and meta.license != license_filter:
@@ -43,6 +47,7 @@ def list_clips(
             ClipListItem(
                 id=meta.id,
                 client_clip_id=meta.client_clip_id,
+                org_id=meta.org_id,
                 track_id=meta.track_id,
                 mode=meta.mode,
                 license=meta.license,
@@ -94,8 +99,8 @@ async def store_upload(
     fields: dict,
 ) -> ClipMeta:
     digest = sha256_bytes(audio)
+    storage = get_storage()
 
-    # Idempotent re-upload by client id or content hash
     client_id = fields.get("client_clip_id") or None
     if client_id:
         existing = find_by_client_id(client_id)
@@ -109,9 +114,8 @@ async def store_upload(
     ext = Path(filename).suffix or ".m4a"
     if len(ext) > 8:
         ext = ".m4a"
-    rel = f"audio/{clip_id}{ext}"
-    abs_path = settings.data_dir / rel
-    abs_path.write_bytes(audio)
+    key = f"audio/{clip_id}{ext}"
+    storage.put_bytes(key, audio, mime or "audio/m4a")
 
     consent_raw = fields.get("consent_versions") or ""
     consent_versions = [c.strip() for c in consent_raw.split(",") if c.strip()]
@@ -132,7 +136,7 @@ async def store_upload(
         speaker_token=fields.get("speaker_token") or None,
         consent_versions=consent_versions,
         review_status="pending",
-        audio_path=rel,
+        audio_path=key,
         audio_sha256=digest,
         audio_mime=mime or "audio/m4a",
         audio_bytes=len(audio),

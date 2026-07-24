@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Partner review — Nepal Oral</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Partner review</h1>
+        <p class="muted">Approve or reject uploaded clips for your org.</p>
+      </div>
+      <div class="auth">
+        <label>
+          API base
+          <input id="baseUrl" type="text" value="" placeholder="http://127.0.0.1:8001" />
+        </label>
+        <label>
+          API key (optional in open local dev)
+          <input id="apiKey" type="password" placeholder="X-API-Key" />
+        </label>
+        <button id="btnConnect" type="button">Connect</button>
+        <p id="me" class="muted"></p>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <label>
+        Status
+        <select id="statusFilter">
+          <option value="pending" selected>pending</option>
+          <option value="approved">approved</option>
+          <option value="rejected">rejected</option>
+          <option value="withdrawn">withdrawn</option>
+          <option value="">all</option>
+        </select>
+      </label>
+      <button id="btnRefresh" type="button">Refresh</button>
+      <span id="count" class="muted"></span>
+    </section>
+
+    <main id="list" class="list"></main>
+    <p id="error" class="error" hidden></p>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
