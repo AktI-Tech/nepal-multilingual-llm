@@ -12,12 +12,39 @@ export function OperatorConsentScreen({ navigation, route }: Props) {
   const { grantOperatorConsent } = useSession();
   const { next } = route.params;
 
+  const goNext = () => {
+    switch (next) {
+      case 'learn':
+        navigation.replace('Learn');
+        break;
+      case 'self':
+        navigation.replace('SelfRecord', {});
+        break;
+      case 'guardian':
+        navigation.replace('GuardianConsent', { after: 'record' });
+        break;
+      case 'quiz':
+        navigation.replace('Quiz');
+        break;
+      case 'contribute':
+        navigation.replace('Contribute');
+        break;
+      case 'respeak':
+        navigation.replace('Respeak');
+        break;
+      case 'teach':
+        navigation.replace('Teach');
+        break;
+      case 'story':
+        navigation.replace('GuardianConsent', { after: 'story' });
+        break;
+      default:
+        navigation.popToTop();
+    }
+  };
+
   const agree = () => {
-    void grantOperatorConsent().then(() => {
-      if (next === 'learn') navigation.replace('Learn');
-      else if (next === 'self') navigation.replace('SelfRecord', {});
-      else navigation.replace('GuardianConsent');
-    });
+    void grantOperatorConsent().then(goNext);
   };
 
   return (

@@ -31,6 +31,9 @@ data/fieldwork/**
 !data/packs/**
 data/legal/incidents/
 data/legal/executed/
+services/api/data/
+services/api/.venv/
+services/api/.env
 
 notebooks/.ipynb_checkpoints/
 models/
