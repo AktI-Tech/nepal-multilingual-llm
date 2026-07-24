@@ -1,6 +1,12 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import {
   BigButton,
   Body,
@@ -10,16 +16,34 @@ import {
   Subtitle,
   Title,
 } from '../components/ui';
-import { HF_DATASETS } from '../config';
-import { DEMO_TRACK } from '../data/demoPack';
+import { APP_VERSION } from '../config';
+import { DEMO_TRACK, sortedItems } from '../data/demoPack';
 import { useSession } from '../context/SessionContext';
 import { colors, spacing } from '../theme';
 import type { RootStackParamList } from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 
+type NextKey =
+  | 'learn'
+  | 'self'
+  | 'guardian'
+  | 'quiz'
+  | 'contribute'
+  | 'respeak'
+  | 'teach'
+  | 'story';
+
 export function HomeScreen({ navigation }: Props) {
-  const { hydrated, operatorConsented, clips } = useSession();
+  const {
+    hydrated,
+    operatorConsented,
+    clips,
+    progress,
+    varietyId,
+    pendingUploadCount,
+  } = useSession();
+  const total = sortedItems().length;
 
   if (!hydrated) {
     return (
@@ -30,49 +54,84 @@ export function HomeScreen({ navigation }: Props) {
     );
   }
 
-  const go = (next: 'learn' | 'self' | 'guardian') => {
+  const go = (next: NextKey) => {
     if (!operatorConsented) {
       navigation.navigate('OperatorConsent', { next });
       return;
     }
-    if (next === 'learn') navigation.navigate('Learn');
-    if (next === 'self') navigation.navigate('SelfRecord', {});
-    if (next === 'guardian') navigation.navigate('GuardianConsent');
+    switch (next) {
+      case 'learn':
+        navigation.navigate('Learn');
+        break;
+      case 'self':
+        navigation.navigate('SelfRecord', {});
+        break;
+      case 'guardian':
+        navigation.navigate('GuardianConsent', { after: 'record' });
+        break;
+      case 'quiz':
+        navigation.navigate('Quiz');
+        break;
+      case 'contribute':
+        navigation.navigate('Contribute');
+        break;
+      case 'respeak':
+        navigation.navigate('Respeak');
+        break;
+      case 'teach':
+        navigation.navigate('Teach');
+        break;
+      case 'story':
+        navigation.navigate('GuardianConsent', { after: 'story' });
+        break;
+    }
   };
 
   return (
     <Screen style={{ paddingBottom: 0 }}>
       <ScrollView contentContainerStyle={styles.scroll}>
-        <Chip label="Demo track · offline · queue persisted" />
+        <Chip label={`v${APP_VERSION} · demo · offline`} />
         <Title>Nepal Oral Train</Title>
         <Subtitle>
-          Practice mother-tongue phrases and record speech — including with a
-          guardian. Open backbone by AKT Tech.
+          Practice · contribute · record with guardians. Private by default.
         </Subtitle>
 
         <Card>
           <Text style={styles.cardTitle}>{DEMO_TRACK.display_name.en}</Text>
           <Body>{DEMO_TRACK.display_name.ne}</Body>
+          <Text style={styles.meta}>Variety: {varietyId}</Text>
           <Text style={styles.meta}>
-            Family: {DEMO_TRACK.family} · Status: {DEMO_TRACK.status}
+            Practiced {progress.practicedItemIds.length}/{total} · quiz{' '}
+            {progress.quizCorrect}/{progress.quizAttempts} · clips {clips.length}
+            {pendingUploadCount > 0
+              ? ` · ${pendingUploadCount} to upload`
+              : ''}
           </Text>
           <Text style={styles.meta}>
-            Operator consent: {operatorConsented ? 'yes' : 'needed'} · Local
-            clips: {clips.length}
+            Consent: {operatorConsented ? 'operator OK' : 'needed'}
           </Text>
         </Card>
 
-        <BigButton label="Learn (demo lesson)" onPress={() => go('learn')} />
+        <Text style={styles.section}>Learn</Text>
+        <BigButton label="Lesson cards" onPress={() => go('learn')} />
         <BigButton
-          label="Record myself"
+          label="Meaning quiz"
           variant="secondary"
-          onPress={() => go('self')}
+          onPress={() => go('quiz')}
+        />
+
+        <Text style={styles.section}>Contribute</Text>
+        <BigButton
+          label="Contribute hub"
+          onPress={() => go('contribute')}
         />
         <BigButton
           label="Record with a guardian"
           variant="secondary"
           onPress={() => go('guardian')}
         />
+
+        <Text style={styles.section}>Library</Text>
         <BigButton
           label="Phrasebook"
           variant="ghost"
@@ -84,23 +143,27 @@ export function HomeScreen({ navigation }: Props) {
           onPress={() => navigation.navigate('Origin')}
         />
         <BigButton
-          label={`Upload queue (${clips.length})`}
+          label="Progress"
+          variant="ghost"
+          onPress={() => navigation.navigate('Progress')}
+        />
+        <BigButton
+          label={`Queue (${clips.length}${
+            pendingUploadCount ? ` · ${pendingUploadCount} pending` : ''
+          })`}
           variant="ghost"
           onPress={() => navigation.navigate('Queue')}
+        />
+        <BigButton
+          label="Profile / variety"
+          variant="ghost"
+          onPress={() => navigation.navigate('Profile')}
         />
         <BigButton
           label="About & datasets"
           variant="ghost"
           onPress={() => navigation.navigate('About')}
         />
-
-        <View style={styles.foot}>
-          <Text style={styles.meta}>
-            HF org datasets (export later): {HF_DATASETS.demo},{' '}
-            {HF_DATASETS.packsOpen}, {HF_DATASETS.speechResearch}. Private
-            recordings stay on-device until you choose otherwise.
-          </Text>
-        </View>
       </ScrollView>
     </Screen>
   );
@@ -117,5 +180,13 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   meta: { fontSize: 13, color: colors.muted, lineHeight: 18, marginTop: 4 },
-  foot: { marginTop: spacing.md },
+  section: {
+    marginTop: spacing.md,
+    marginBottom: spacing.xs,
+    fontWeight: '800',
+    color: colors.primaryDark,
+    fontSize: 13,
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+  },
 });
