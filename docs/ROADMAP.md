@@ -43,8 +43,11 @@ Year-1 focus: credible open platform + intergenerational recording + first partn
 - [x] Queue JSON export (share sheet) for backup / pre-API handoff
 - [x] Minimal FastAPI: multipart clip upload, list, review, local disk (`services/api`)
 - [x] App queue: API URL settings, ping, upload pending, per-clip retry + status
-- [ ] Multi-tenant API: orgs, auth, S3/R2 storage
-- [ ] Partner admin (minimal)
+- [x] Partner review UI at `/admin/` (approve / reject / play)
+- [x] Org API keys (uploader/reviewer/admin) + open local dev
+- [x] S3-compatible storage backend (optional via `STORAGE_BACKEND=s3`)
+- [ ] Postgres metadata (replace JSON files)
+- [ ] Presigned direct-to-S3 uploads
 - [ ] Optional: read-only fetch of open packs from `AkAiNp` HF datasets
 - [ ] Public repo ready for external contributors
 - [x] Demo track only in public builds

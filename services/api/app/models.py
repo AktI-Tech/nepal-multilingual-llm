@@ -9,7 +9,6 @@ from pydantic import BaseModel, Field
 License = Literal["private", "research", "open"]
 Mode = Literal["self", "guardian", "respeak", "translate", "teach", "story"]
 ReviewStatus = Literal["pending", "approved", "rejected", "withdrawn"]
-UploadStatus = Literal["stored"]
 
 
 class ClipMeta(BaseModel):
@@ -40,6 +39,7 @@ class ClipMeta(BaseModel):
 class ClipListItem(BaseModel):
     id: str
     client_clip_id: str | None = None
+    org_id: str = "demo-org"
     track_id: str
     mode: Mode
     license: License
@@ -60,12 +60,35 @@ class Health(BaseModel):
     status: str = "ok"
     version: str
     clip_count: int
-    time: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    storage_backend: str = "local"
+    time: str = Field(
+        default_factory=lambda: datetime.now(timezone.utc).isoformat()
+    )
 
 
 class UploadResponse(BaseModel):
     id: str
     client_clip_id: str | None
+    org_id: str
     review_status: ReviewStatus
     audio_sha256: str
     received_at: str
+
+
+class OrgCreate(BaseModel):
+    id: str
+    display_name: str
+
+
+class OrgCreateResponse(BaseModel):
+    id: str
+    display_name: str
+    api_key: str
+    note: str = "Store this API key securely; it is not shown again."
+
+
+class MeResponse(BaseModel):
+    org_id: str
+    role: str
+    display_name: str
+    key_label: str | None = None

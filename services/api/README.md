@@ -1,71 +1,99 @@
-# services/api — Nepal Oral Backbone API (v0.1)
+# services/api — Nepal Oral Backbone API (v0.2)
 
-Minimal FastAPI backend for **consented clip upload**, listing, and review status.  
-Local disk storage (no S3 yet). Suitable for LAN demos with the Expo app.
+FastAPI backend for consented clip **upload**, **partner review**, multi-**org** API keys, and **local or S3** audio storage.
 
 ## Quick start
 
 ```bash
 cd services/api
 python -m venv .venv
-
-# Windows
-.\.venv\Scripts\activate
-# macOS/Linux
-# source .venv/bin/activate
-
+.\.venv\Scripts\activate   # Windows
 pip install -r requirements.txt
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8001
 ```
 
-> Port **8001** is the project default (8000 is often taken by other local APIs).
+| URL | Purpose |
+|-----|---------|
+| http://127.0.0.1:8001/health | Health |
+| http://127.0.0.1:8001/docs | OpenAPI |
+| http://127.0.0.1:8001/admin/ | **Partner review UI** |
 
-- Health: http://127.0.0.1:8001/health  
-- Docs: http://127.0.0.1:8001/docs  
+Port **8001** is the project default.
 
-**Phone on same Wi‑Fi:** use your PC’s LAN IP, e.g. `http://192.168.1.20:8001`  
-in the app’s API base URL (Queue → set URL).
+On first boot, **demo-org** is created. If you set `DEMO_ORG_API_KEY` (default `demo-local-key`), that key is hashed and stored. With `OPEN_LOCAL_DEV=true` (default), empty `X-API-Key` still works as demo-org admin for local demos.
 
-## Auth
+## Auth model
 
-If `API_KEY` is set in `.env`, clients must send header `X-API-Key: <key>`.  
-If empty (default), uploads work without a key for local dev only.
+| Header | Effect |
+|--------|--------|
+| (none) + open local dev | demo-org admin |
+| `X-API-Key: <org key>` | Scoped to that org; role uploader / reviewer / admin |
+| `X-API-Key: <API_KEY env>` | Platform admin (`org_id=*`) |
 
-## Endpoints
+Create an org (admin):
 
-| Method | Path | Purpose |
-|--------|------|---------|
-| GET | `/health` | Liveness + clip count |
-| POST | `/v1/clips` | Multipart audio + metadata |
-| GET | `/v1/clips` | List (filter `review_status`, `license`, `track_id`) |
-| GET | `/v1/clips/{id}` | Metadata |
-| GET | `/v1/clips/{id}/audio` | Audio file |
-| PATCH | `/v1/clips/{id}/review` | `{ "review_status": "approved" \| … }` |
-
-### Upload fields (form)
-
-`audio` (file), `track_id`, `mode`, `license`, optional: `client_clip_id`, `item_id`, `variety_id`, `note`, `source_clip_id`, `consent_versions` (comma-separated), `created_at`, `org_id`.
-
-**Idempotency:** re-upload with the same `client_clip_id` returns the existing row.
-
-## Data layout
-
-```
-services/api/data/
-  audio/{uuid}.m4a
-  meta/{uuid}.json
+```http
+POST /v1/orgs
+{ "id": "partner-a", "display_name": "Partner A" }
 ```
 
-Do not commit real community audio. `data/` is gitignored.
+Response includes a one-time **api_key**.
 
-## License tiers
+`GET /v1/me` shows current principal.
 
-Stored per clip: `private` | `research` | `open`.  
-Export to public HF must filter to `open` only (tooling later).
+## Partner review UI
 
-## Next
+Open `/admin/`, set API base + key, **Connect**. Filter by status, **Load audio**, Approve / Reject / Withdraw.
 
-- Postgres + S3/R2  
-- Partner admin UI  
-- Presigned uploads  
-- Auth per org  
+## Storage
+
+### Local (default)
+
+```
+STORAGE_BACKEND=local
+services/api/data/audio/
+services/api/data/meta/
+services/api/data/orgs/
+```
+
+### S3-compatible (R2 / MinIO / AWS)
+
+```env
+STORAGE_BACKEND=s3
+S3_ENDPOINT_URL=https://xxxx.r2.cloudflarestorage.com
+S3_BUCKET=nepal-oral
+S3_ACCESS_KEY=...
+S3_SECRET_KEY=...
+S3_PREFIX=nepal-oral/
+S3_REGION=auto
+```
+
+Metadata still lives on local disk (`data/meta`); only audio bytes go to the bucket. Postgres migration can come later.
+
+## Endpoints (summary)
+
+| Method | Path | Notes |
+|--------|------|-------|
+| GET | `/health` | |
+| GET | `/v1/me` | Auth |
+| GET/POST | `/v1/orgs` | List / create |
+| POST | `/v1/clips` | Multipart upload |
+| GET | `/v1/clips` | Filter by review/license/track; org-scoped |
+| GET | `/v1/clips/{id}/audio` | Stream audio |
+| PATCH | `/v1/clips/{id}/review` | Reviewer+ |
+
+## Smoke test
+
+```bash
+python scripts/smoke_upload.py http://127.0.0.1:8001
+```
+
+## Mobile app
+
+In Expo **Queue**, set base URL to `http://<host>:8001` and optional API key, then upload.
+
+## Security notes
+
+- Open local dev is for laptops only — set `OPEN_LOCAL_DEV=false` and real keys in shared environments.
+- Never commit `data/` or plaintext production keys.
+- License tiers (`private` / `research` / `open`) are stored per clip; public HF export must filter to `open`.
