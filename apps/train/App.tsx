@@ -6,6 +6,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { SessionProvider } from './src/context/SessionContext';
 import { AboutScreen } from './src/screens/AboutScreen';
+import { ContributeScreen } from './src/screens/ContributeScreen';
 import { GuardianConsentScreen } from './src/screens/GuardianConsentScreen';
 import { GuardianRecordScreen } from './src/screens/GuardianRecordScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
@@ -14,8 +15,14 @@ import { LearnScreen } from './src/screens/LearnScreen';
 import { OperatorConsentScreen } from './src/screens/OperatorConsentScreen';
 import { OriginScreen } from './src/screens/OriginScreen';
 import { PhrasebookScreen } from './src/screens/PhrasebookScreen';
+import { ProfileScreen } from './src/screens/ProfileScreen';
+import { ProgressScreen } from './src/screens/ProgressScreen';
 import { QueueScreen } from './src/screens/QueueScreen';
+import { QuizScreen } from './src/screens/QuizScreen';
+import { RespeakScreen } from './src/screens/RespeakScreen';
 import { SelfRecordScreen } from './src/screens/SelfRecordScreen';
+import { StoryScreen } from './src/screens/StoryScreen';
+import { TeachScreen } from './src/screens/TeachScreen';
 import { colors, spacing } from './src/theme';
 import type { RootStackParamList } from './src/types';
 
@@ -84,9 +91,34 @@ export default function App() {
                 options={{ title: 'Card' }}
               />
               <Stack.Screen
+                name="Quiz"
+                component={QuizScreen}
+                options={{ title: 'Quiz' }}
+              />
+              <Stack.Screen
+                name="Contribute"
+                component={ContributeScreen}
+                options={{ title: 'Contribute' }}
+              />
+              <Stack.Screen
                 name="SelfRecord"
                 component={SelfRecordScreen}
                 options={{ title: 'Record' }}
+              />
+              <Stack.Screen
+                name="Respeak"
+                component={RespeakScreen}
+                options={{ title: 'Respeak' }}
+              />
+              <Stack.Screen
+                name="Teach"
+                component={TeachScreen}
+                options={{ title: 'Teach' }}
+              />
+              <Stack.Screen
+                name="Story"
+                component={StoryScreen}
+                options={{ title: 'Story' }}
               />
               <Stack.Screen
                 name="GuardianConsent"
@@ -100,6 +132,16 @@ export default function App() {
               />
               <Stack.Screen name="Origin" component={OriginScreen} />
               <Stack.Screen name="Phrasebook" component={PhrasebookScreen} />
+              <Stack.Screen
+                name="Progress"
+                component={ProgressScreen}
+                options={{ title: 'Progress' }}
+              />
+              <Stack.Screen
+                name="Profile"
+                component={ProfileScreen}
+                options={{ title: 'Profile' }}
+              />
               <Stack.Screen
                 name="Queue"
                 component={QueueScreen}

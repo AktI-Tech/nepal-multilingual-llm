@@ -2,7 +2,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useMemo, useState } from 'react';
 import { Text } from 'react-native';
 import { BigButton, Body, Card, Chip, Screen, Subtitle, Title } from '../components/ui';
-import { DEMO_ITEMS, DEMO_TRACK } from '../data/demoPack';
+import { DEMO_TRACK, sortedItems } from '../data/demoPack';
 import { useSession } from '../context/SessionContext';
 import { useRecorder } from '../hooks/useRecorder';
 import { colors } from '../theme';
@@ -11,11 +11,12 @@ import type { LicenseChoice, RootStackParamList } from '../types';
 type Props = NativeStackScreenProps<RootStackParamList, 'SelfRecord'>;
 
 export function SelfRecordScreen({ route }: Props) {
+  const items = useMemo(() => sortedItems(), []);
   const item = useMemo(
-    () => DEMO_ITEMS.find((i) => i.id === route.params.itemId) ?? DEMO_ITEMS[0],
-    [route.params.itemId]
+    () => items.find((i) => i.id === route.params.itemId) ?? items[0],
+    [route.params.itemId, items]
   );
-  const { addClip } = useSession();
+  const { addClip, markPracticed } = useSession();
   const { isRecording, lastUri, error, start, stop, play } = useRecorder();
   const [license, setLicense] = useState<LicenseChoice>('private');
   const [saved, setSaved] = useState(false);
@@ -31,6 +32,7 @@ export function SelfRecordScreen({ route }: Props) {
       uri,
       license,
     });
+    await markPracticed(item.id);
     setSaved(true);
   };
 

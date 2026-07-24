@@ -9,12 +9,17 @@ import type { LicenseChoice, RootStackParamList } from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'GuardianConsent'>;
 
-export function GuardianConsentScreen({ navigation }: Props) {
+export function GuardianConsentScreen({ navigation, route }: Props) {
   const { grantSpeakerConsent, resetSpeakerConsent } = useSession();
+  const after = route.params?.after ?? 'record';
 
   const agree = (license: LicenseChoice) => {
     grantSpeakerConsent(license);
-    navigation.replace('GuardianRecord', {});
+    if (after === 'story') {
+      navigation.replace('Story');
+    } else {
+      navigation.replace('GuardianRecord', { mode: 'guardian' });
+    }
   };
 
   const refuse = () => {
@@ -25,7 +30,9 @@ export function GuardianConsentScreen({ navigation }: Props) {
   return (
     <Screen>
       <ScrollView contentContainerStyle={{ paddingBottom: spacing.xl }}>
-        <Text style={styles.pass}>Please give the phone to the person who will speak.</Text>
+        <Text style={styles.pass}>
+          Please give the phone to the person who will speak.
+        </Text>
         <Title>Guardian / speaker consent</Title>
         <Subtitle>Version {CONSENT_SPEAKER_VERSION}</Subtitle>
         <Card>
@@ -35,8 +42,8 @@ export function GuardianConsentScreen({ navigation }: Props) {
           </Body>
           <Body>You can say no. Nothing bad happens if you refuse.</Body>
           <Body>
-            If you agree, short words or phrases may be recorded. You choose
-            private (default), research, or open use.
+            If you agree, short words, phrases, or a short story may be
+            recorded. You choose private (default), research, or open use.
           </Body>
           <Body>
             The young person only holds the phone. You decide.

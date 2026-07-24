@@ -37,9 +37,17 @@ Year-1 focus: credible open platform + intergenerational recording + first partn
 - [x] Expo mobile app scaffold: lessons, self-record, guardian session, local queue (`apps/train`)
 - [x] Persist operator consent + queue (AsyncStorage)
 - [x] Document three HF dataset repos (`docs/hf-datasets/`)
-- [ ] API upload + offline retry
-- [ ] Multi-tenant API: orgs, tracks, clip upload, review list
-- [ ] Partner admin (minimal)
+- [x] Learn progress + meaning quiz (offline)
+- [x] Variety/dialect selection (profile)
+- [x] Contribute modes: respeak, teach phrase, guardian story prompts
+- [x] Queue JSON export (share sheet) for backup / pre-API handoff
+- [x] Minimal FastAPI: multipart clip upload, list, review, local disk (`services/api`)
+- [x] App queue: API URL settings, ping, upload pending, per-clip retry + status
+- [x] Partner review UI at `/admin/` (approve / reject / play)
+- [x] Org API keys (uploader/reviewer/admin) + open local dev
+- [x] S3-compatible storage backend (optional via `STORAGE_BACKEND=s3`)
+- [ ] Postgres metadata (replace JSON files)
+- [ ] Presigned direct-to-S3 uploads
 - [ ] Optional: read-only fetch of open packs from `AkAiNp` HF datasets
 - [ ] Public repo ready for external contributors
 - [x] Demo track only in public builds

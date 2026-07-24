@@ -2,7 +2,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useState } from 'react';
 import { Text } from 'react-native';
 import { BigButton, Body, Card, Chip, Screen, Subtitle, Title } from '../components/ui';
-import { DEMO_ITEMS, DEMO_TRACK } from '../data/demoPack';
+import { DEMO_TRACK, sortedItems } from '../data/demoPack';
 import { useSession } from '../context/SessionContext';
 import { useRecorder } from '../hooks/useRecorder';
 import { colors } from '../theme';
@@ -11,11 +11,12 @@ import type { RootStackParamList } from '../types';
 type Props = NativeStackScreenProps<RootStackParamList, 'GuardianRecord'>;
 
 export function GuardianRecordScreen({ navigation }: Props) {
+  const items = sortedItems();
   const { speakerConsented, speakerLicense, addClip } = useSession();
   const { isRecording, lastUri, error, start, stop, play } = useRecorder();
   const [index, setIndex] = useState(0);
   const [saved, setSaved] = useState(false);
-  const item = DEMO_ITEMS[index] ?? DEMO_ITEMS[0];
+  const item = items[index] ?? items[0];
 
   if (!speakerConsented) {
     return (
@@ -23,7 +24,9 @@ export function GuardianRecordScreen({ navigation }: Props) {
         <Title>Consent required</Title>
         <BigButton
           label="Back to guardian consent"
-          onPress={() => navigation.replace('GuardianConsent')}
+          onPress={() =>
+            navigation.replace('GuardianConsent', { after: 'record' })
+          }
         />
       </Screen>
     );
@@ -54,7 +57,9 @@ export function GuardianRecordScreen({ navigation }: Props) {
         <Body>
           {item.meaning.ne} · {item.meaning.en}
         </Body>
-        <Body>Prompt {index + 1} of {DEMO_ITEMS.length}</Body>
+        <Body>
+          Prompt {index + 1} of {items.length}
+        </Body>
         {error ? <Text style={{ color: colors.danger }}>{error}</Text> : null}
         {saved ? (
           <Text style={{ color: colors.success, fontWeight: '700' }}>
@@ -78,7 +83,7 @@ export function GuardianRecordScreen({ navigation }: Props) {
         label="Next prompt"
         variant="secondary"
         onPress={() => {
-          setIndex((i) => Math.min(i + 1, DEMO_ITEMS.length - 1));
+          setIndex((i) => Math.min(i + 1, items.length - 1));
           setSaved(false);
         }}
       />
