@@ -2,7 +2,8 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useMemo, useState } from 'react';
 import { Text } from 'react-native';
 import { BigButton, Body, Card, Chip, Screen, Subtitle, Title } from '../components/ui';
-import { DEMO_TRACK, sortedItems } from '../data/demoPack';
+import { usePack } from '../context/PackContext';
+import { DEMO_TRACK } from '../data/demoPack';
 import { useSession } from '../context/SessionContext';
 import { useRecorder } from '../hooks/useRecorder';
 import { colors } from '../theme';
@@ -11,7 +12,8 @@ import type { LicenseChoice, RootStackParamList } from '../types';
 type Props = NativeStackScreenProps<RootStackParamList, 'SelfRecord'>;
 
 export function SelfRecordScreen({ route }: Props) {
-  const items = useMemo(() => sortedItems(), []);
+  const { activeItems } = usePack();
+  const items = activeItems;
   const item = useMemo(
     () => items.find((i) => i.id === route.params.itemId) ?? items[0],
     [route.params.itemId, items]

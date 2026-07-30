@@ -1,9 +1,9 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import { BigButton, Body, Card, Chip, Screen, Subtitle, Title } from '../components/ui';
+import { usePack } from '../context/PackContext';
 import { useSession } from '../context/SessionContext';
-import { sortedItems } from '../data/demoPack';
 import { colors, spacing } from '../theme';
 import type { RootStackParamList } from '../types';
 
@@ -19,17 +19,28 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 export function QuizScreen({ navigation }: Props) {
-  const items = useMemo(() => sortedItems(), []);
+  const { activeItems } = usePack();
+  const items = activeItems;
   const { recordQuizResult, markPracticed } = useSession();
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [locked, setLocked] = useState(false);
 
-  const current = items[index % items.length];
+  const current = items[index % Math.max(items.length, 1)];
   const options = useMemo(() => {
+    if (!current) return [];
     const others = shuffle(items.filter((i) => i.id !== current.id)).slice(0, 2);
     return shuffle([current, ...others]);
   }, [current, items, index]);
+
+  if (!items.length || !current) {
+    return (
+      <Screen>
+        <Title>Meaning quiz</Title>
+        <Body>No items in the active pack.</Body>
+      </Screen>
+    );
+  }
 
   const pick = async (optionId: string) => {
     if (locked) return;
@@ -55,14 +66,14 @@ export function QuizScreen({ navigation }: Props) {
       <Chip label={`Card ${index + 1}`} />
       <Title>Meaning quiz</Title>
       <Subtitle>
-        Demo has no seed audio yet — practice by matching the concept. When
-        partner packs include audio, this becomes listen → choose meaning.
+        Match the concept to Nepali/English. Seed audio appears on Learn cards
+        after partners promote clips.
       </Subtitle>
       <Card>
         <Text style={styles.prompt}>What is this concept?</Text>
         <Text style={styles.concept}>{current.provisional_text}</Text>
         <Body>
-          Think of the mother-tongue word, then pick the Nepali/English meaning.
+          Think of the mother-tongue word, then pick the meaning.
         </Body>
       </Card>
       {options.map((opt) => (

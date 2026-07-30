@@ -56,7 +56,8 @@ Year-1 focus: credible open platform + intergenerational recording + first partn
 
 - [ ] First language unlocked after MoU-lite + ≥50 seed items
 - [ ] Field-test dual consent (youth + elder)
-- [ ] Review → promote elder audio into practice cards
+- [x] Review → promote approved clips into practice packs (`POST /v1/clips/{id}/promote`)
+- [x] App loads remote packs into Learn (`Packs` screen + PackContext)
 - [ ] Export open-licensed subset (if any)
 - [ ] Case study for NGOs
 

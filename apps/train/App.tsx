@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import React, { Component, type ErrorInfo, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { PackProvider } from './src/context/PackContext';
 import { SessionProvider } from './src/context/SessionContext';
 import { AboutScreen } from './src/screens/AboutScreen';
 import { ContributeScreen } from './src/screens/ContributeScreen';
@@ -14,6 +15,7 @@ import { LearnItemScreen } from './src/screens/LearnItemScreen';
 import { LearnScreen } from './src/screens/LearnScreen';
 import { OperatorConsentScreen } from './src/screens/OperatorConsentScreen';
 import { OriginScreen } from './src/screens/OriginScreen';
+import { PacksScreen } from './src/screens/PacksScreen';
 import { PhrasebookScreen } from './src/screens/PhrasebookScreen';
 import { ProfileScreen } from './src/screens/ProfileScreen';
 import { ProgressScreen } from './src/screens/ProgressScreen';
@@ -64,96 +66,103 @@ export default function App() {
     <SafeAreaProvider>
       <ErrorBoundary>
         <SessionProvider>
-          <NavigationContainer>
-            <StatusBar style="dark" />
-            <Stack.Navigator
-              screenOptions={{
-                headerStyle: { backgroundColor: colors.bg },
-                headerShadowVisible: false,
-                headerTintColor: colors.primaryDark,
-                contentStyle: { backgroundColor: colors.bg },
-              }}
-            >
-              <Stack.Screen
-                name="Home"
-                component={HomeScreen}
-                options={{ title: 'Nepal Oral Train' }}
-              />
-              <Stack.Screen
-                name="OperatorConsent"
-                component={OperatorConsentScreen}
-                options={{ title: 'Consent' }}
-              />
-              <Stack.Screen name="Learn" component={LearnScreen} />
-              <Stack.Screen
-                name="LearnItem"
-                component={LearnItemScreen}
-                options={{ title: 'Card' }}
-              />
-              <Stack.Screen
-                name="Quiz"
-                component={QuizScreen}
-                options={{ title: 'Quiz' }}
-              />
-              <Stack.Screen
-                name="Contribute"
-                component={ContributeScreen}
-                options={{ title: 'Contribute' }}
-              />
-              <Stack.Screen
-                name="SelfRecord"
-                component={SelfRecordScreen}
-                options={{ title: 'Record' }}
-              />
-              <Stack.Screen
-                name="Respeak"
-                component={RespeakScreen}
-                options={{ title: 'Respeak' }}
-              />
-              <Stack.Screen
-                name="Teach"
-                component={TeachScreen}
-                options={{ title: 'Teach' }}
-              />
-              <Stack.Screen
-                name="Story"
-                component={StoryScreen}
-                options={{ title: 'Story' }}
-              />
-              <Stack.Screen
-                name="GuardianConsent"
-                component={GuardianConsentScreen}
-                options={{ title: 'Guardian consent' }}
-              />
-              <Stack.Screen
-                name="GuardianRecord"
-                component={GuardianRecordScreen}
-                options={{ title: 'With guardian' }}
-              />
-              <Stack.Screen name="Origin" component={OriginScreen} />
-              <Stack.Screen name="Phrasebook" component={PhrasebookScreen} />
-              <Stack.Screen
-                name="Progress"
-                component={ProgressScreen}
-                options={{ title: 'Progress' }}
-              />
-              <Stack.Screen
-                name="Profile"
-                component={ProfileScreen}
-                options={{ title: 'Profile' }}
-              />
-              <Stack.Screen
-                name="Queue"
-                component={QueueScreen}
-                options={{ title: 'Queue' }}
-              />
-              <Stack.Screen
-                name="About"
-                component={AboutScreen}
-                options={{ title: 'About' }}
-              />
-            </Stack.Navigator>
-          </NavigationContainer>
+          <PackProvider>
+            <NavigationContainer>
+              <StatusBar style="dark" />
+              <Stack.Navigator
+                screenOptions={{
+                  headerStyle: { backgroundColor: colors.bg },
+                  headerShadowVisible: false,
+                  headerTintColor: colors.primaryDark,
+                  contentStyle: { backgroundColor: colors.bg },
+                }}
+              >
+                <Stack.Screen
+                  name="Home"
+                  component={HomeScreen}
+                  options={{ title: 'Nepal Oral Train' }}
+                />
+                <Stack.Screen
+                  name="OperatorConsent"
+                  component={OperatorConsentScreen}
+                  options={{ title: 'Consent' }}
+                />
+                <Stack.Screen name="Learn" component={LearnScreen} />
+                <Stack.Screen
+                  name="LearnItem"
+                  component={LearnItemScreen}
+                  options={{ title: 'Card' }}
+                />
+                <Stack.Screen
+                  name="Quiz"
+                  component={QuizScreen}
+                  options={{ title: 'Quiz' }}
+                />
+                <Stack.Screen
+                  name="Packs"
+                  component={PacksScreen}
+                  options={{ title: 'Packs' }}
+                />
+                <Stack.Screen
+                  name="Contribute"
+                  component={ContributeScreen}
+                  options={{ title: 'Contribute' }}
+                />
+                <Stack.Screen
+                  name="SelfRecord"
+                  component={SelfRecordScreen}
+                  options={{ title: 'Record' }}
+                />
+                <Stack.Screen
+                  name="Respeak"
+                  component={RespeakScreen}
+                  options={{ title: 'Respeak' }}
+                />
+                <Stack.Screen
+                  name="Teach"
+                  component={TeachScreen}
+                  options={{ title: 'Teach' }}
+                />
+                <Stack.Screen
+                  name="Story"
+                  component={StoryScreen}
+                  options={{ title: 'Story' }}
+                />
+                <Stack.Screen
+                  name="GuardianConsent"
+                  component={GuardianConsentScreen}
+                  options={{ title: 'Guardian consent' }}
+                />
+                <Stack.Screen
+                  name="GuardianRecord"
+                  component={GuardianRecordScreen}
+                  options={{ title: 'With guardian' }}
+                />
+                <Stack.Screen name="Origin" component={OriginScreen} />
+                <Stack.Screen name="Phrasebook" component={PhrasebookScreen} />
+                <Stack.Screen
+                  name="Progress"
+                  component={ProgressScreen}
+                  options={{ title: 'Progress' }}
+                />
+                <Stack.Screen
+                  name="Profile"
+                  component={ProfileScreen}
+                  options={{ title: 'Profile' }}
+                />
+                <Stack.Screen
+                  name="Queue"
+                  component={QueueScreen}
+                  options={{ title: 'Queue' }}
+                />
+                <Stack.Screen
+                  name="About"
+                  component={AboutScreen}
+                  options={{ title: 'About' }}
+                />
+              </Stack.Navigator>
+            </NavigationContainer>
+          </PackProvider>
         </SessionProvider>
       </ErrorBoundary>
     </SafeAreaProvider>

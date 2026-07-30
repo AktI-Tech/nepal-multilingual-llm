@@ -36,7 +36,9 @@ async function api(path, opts = {}) {
     let detail = `${res.status}`;
     try {
       const body = await res.json();
-      if (body.detail) detail = typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail);
+      if (body.detail)
+        detail =
+          typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail);
     } catch {
       /* ignore */
     }
@@ -58,23 +60,18 @@ async function connect() {
     const me = await api("/v1/me");
     $("me").textContent = `Connected as ${me.display_name} · org ${me.org_id} · role ${me.role}`;
     await refresh();
+    await refreshPacks();
   } catch (e) {
     $("me").textContent = "";
     showError(e.message || String(e));
   }
 }
 
-function audioUrl(id) {
-  const base = state.baseUrl.replace(/\/+$/, "");
-  const key = state.apiKey ? `?` : "";
-  // fetch with header for audio — use blob URLs instead
-  return { id, base };
-}
-
 async function loadAudio(id, audioEl) {
-  const res = await fetch(`${state.baseUrl.replace(/\/+$/, "")}/v1/clips/${id}/audio`, {
-    headers: headers(false),
-  });
+  const res = await fetch(
+    `${state.baseUrl.replace(/\/+$/, "")}/v1/clips/${id}/audio`,
+    { headers: headers(false) }
+  );
   if (!res.ok) throw new Error(`Audio ${res.status}`);
   const blob = await res.blob();
   audioEl.src = URL.createObjectURL(blob);
@@ -87,6 +84,54 @@ async function setReview(id, review_status) {
     body: JSON.stringify({ review_status }),
   });
   await refresh();
+}
+
+async function promote(id, publish) {
+  const meaning_en = prompt("English meaning (optional)") || null;
+  const meaning_ne = prompt("Nepali meaning (optional)") || null;
+  const pack = await api(`/v1/clips/${id}/promote`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...headers() },
+    body: JSON.stringify({
+      meaning_en,
+      meaning_ne,
+      publish: !!publish,
+    }),
+  });
+  alert(
+    `Promoted into pack "${pack.title}" (${pack.id}) v${pack.version} · ${pack.items.length} items · published=${pack.published}`
+  );
+  await refreshPacks();
+}
+
+async function refreshPacks() {
+  const el = $("packs");
+  if (!el) return;
+  try {
+    const packs = await api("/v1/packs");
+    if (!packs.length) {
+      el.innerHTML = `<p class="muted">No practice packs yet. Approve a clip, then Promote.</p>`;
+      return;
+    }
+    el.innerHTML = packs
+      .map(
+        (p) => `
+      <div class="card">
+        <div class="row">
+          <strong>${p.title}</strong>
+          <span class="badge ${p.published ? "approved" : "pending"}">${
+            p.published ? "published" : "draft"
+          }</span>
+        </div>
+        <div class="meta">${p.org_id}/${p.id} · track ${p.track_id} · v${p.version} · ${
+          p.item_count
+        } items · ${p.updated_at}</div>
+      </div>`
+      )
+      .join("");
+  } catch (e) {
+    el.innerHTML = `<p class="error">${e.message}</p>`;
+  }
 }
 
 async function refresh() {
@@ -105,6 +150,7 @@ async function refresh() {
     for (const c of clips) {
       const card = document.createElement("article");
       card.className = "card";
+      const canPromote = c.review_status === "approved";
       card.innerHTML = `
         <div class="row">
           <strong>${c.mode}</strong>
@@ -122,6 +168,12 @@ async function refresh() {
           <button type="button" class="ok btn-approve">Approve</button>
           <button type="button" class="danger btn-reject">Reject</button>
           <button type="button" class="secondary btn-withdraw">Withdraw</button>
+          <button type="button" class="ok btn-promote" ${
+            canPromote ? "" : "disabled"
+          }>Promote to pack</button>
+          <button type="button" class="secondary btn-promote-pub" ${
+            canPromote ? "" : "disabled"
+          }>Promote + publish</button>
         </div>
       `;
       const audio = card.querySelector("audio");
@@ -133,6 +185,10 @@ async function refresh() {
         setReview(c.id, "rejected").catch((e) => showError(e.message));
       card.querySelector(".btn-withdraw").onclick = () =>
         setReview(c.id, "withdrawn").catch((e) => showError(e.message));
+      card.querySelector(".btn-promote").onclick = () =>
+        promote(c.id, false).catch((e) => showError(e.message));
+      card.querySelector(".btn-promote-pub").onclick = () =>
+        promote(c.id, true).catch((e) => showError(e.message));
       list.appendChild(card);
     }
   } catch (e) {
@@ -141,8 +197,10 @@ async function refresh() {
 }
 
 $("btnConnect").onclick = () => connect();
-$("btnRefresh").onclick = () => refresh();
+$("btnRefresh").onclick = () => {
+  refresh();
+  refreshPacks();
+};
 $("statusFilter").onchange = () => refresh();
 
-// Auto-connect on load for open local dev
 connect();

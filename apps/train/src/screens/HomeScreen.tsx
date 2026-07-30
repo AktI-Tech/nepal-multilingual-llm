@@ -17,7 +17,8 @@ import {
   Title,
 } from '../components/ui';
 import { APP_VERSION } from '../config';
-import { DEMO_TRACK, sortedItems } from '../data/demoPack';
+import { usePack } from '../context/PackContext';
+import { DEMO_TRACK } from '../data/demoPack';
 import { useSession } from '../context/SessionContext';
 import { colors, spacing } from '../theme';
 import type { RootStackParamList } from '../types';
@@ -43,7 +44,8 @@ export function HomeScreen({ navigation }: Props) {
     varietyId,
     pendingUploadCount,
   } = useSession();
-  const total = sortedItems().length;
+  const { activeItems, packLabel } = usePack();
+  const total = activeItems.length;
 
   if (!hydrated) {
     return (
@@ -99,6 +101,7 @@ export function HomeScreen({ navigation }: Props) {
         <Card>
           <Text style={styles.cardTitle}>{DEMO_TRACK.display_name.en}</Text>
           <Body>{DEMO_TRACK.display_name.ne}</Body>
+          <Text style={styles.meta}>Pack: {packLabel}</Text>
           <Text style={styles.meta}>Variety: {varietyId}</Text>
           <Text style={styles.meta}>
             Practiced {progress.practicedItemIds.length}/{total} · quiz{' '}
@@ -118,6 +121,11 @@ export function HomeScreen({ navigation }: Props) {
           label="Meaning quiz"
           variant="secondary"
           onPress={() => go('quiz')}
+        />
+        <BigButton
+          label="Practice packs (API)"
+          variant="secondary"
+          onPress={() => navigation.navigate('Packs')}
         />
 
         <Text style={styles.section}>Contribute</Text>

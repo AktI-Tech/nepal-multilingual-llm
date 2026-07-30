@@ -18,7 +18,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from app import orgs, store
+from app import orgs, packs, store
 from app.config import settings
 from app.models import (
     ClipListItem,
@@ -27,6 +27,9 @@ from app.models import (
     MeResponse,
     OrgCreate,
     OrgCreateResponse,
+    PackListItem,
+    PackManifest,
+    PromoteRequest,
     ReviewUpdate,
     UploadResponse,
 )
@@ -287,3 +290,68 @@ async def upload_clip(
         audio_sha256=meta.audio_sha256,
         received_at=meta.received_at,
     )
+
+
+@app.get("/v1/packs", response_model=list[PackListItem])
+def list_packs(
+    track_id: str | None = Query(default=None),
+    published_only: bool = Query(default=False),
+    p: Principal = Depends(get_principal),
+) -> list[PackListItem]:
+    scope = _org_filter(p)
+    # Learners (uploader-only) default to published packs
+    pub = published_only or p.role == "uploader"
+    found = packs.list_packs(
+        org_id=scope,
+        track_id=track_id,
+        published_only=pub if p.role == "uploader" else published_only,
+    )
+    return [
+        PackListItem(
+            id=pk.id,
+            org_id=pk.org_id,
+            track_id=pk.track_id,
+            title=pk.title,
+            version=pk.version,
+            published=pk.published,
+            item_count=len(pk.items),
+            updated_at=pk.updated_at,
+        )
+        for pk in found
+    ]
+
+
+@app.get("/v1/packs/{org_id}/{pack_id}", response_model=PackManifest)
+def get_pack(
+    org_id: str,
+    pack_id: str,
+    p: Principal = Depends(get_principal),
+) -> PackManifest:
+    scope = _org_filter(p)
+    if scope and scope != org_id:
+        raise HTTPException(status_code=404, detail="Pack not found")
+    pack = packs.load_pack(org_id, pack_id)
+    if not pack:
+        raise HTTPException(status_code=404, detail="Pack not found")
+    # Uploaders may only pull published packs (learners)
+    if p.role == "uploader" and not pack.published:
+        raise HTTPException(status_code=404, detail="Pack not found")
+    return pack
+
+
+@app.post("/v1/clips/{clip_id}/promote", response_model=PackManifest)
+def promote_clip(
+    clip_id: str,
+    body: PromoteRequest,
+    p: Principal = Depends(require_reviewer),
+) -> PackManifest:
+    meta = store.get_clip(clip_id)
+    if not meta:
+        raise HTTPException(status_code=404, detail="Clip not found")
+    scope = _org_filter(p)
+    if scope and meta.org_id != scope:
+        raise HTTPException(status_code=404, detail="Clip not found")
+    try:
+        return packs.promote_clip(meta, body, actor_org=p.org_id)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e

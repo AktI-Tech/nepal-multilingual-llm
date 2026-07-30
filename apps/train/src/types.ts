@@ -48,6 +48,7 @@ export type RootStackParamList = {
   Learn: undefined;
   LearnItem: { itemId: string; index: number };
   Quiz: undefined;
+  Packs: undefined;
   SelfRecord: { itemId?: string };
   Respeak: undefined;
   Teach: undefined;

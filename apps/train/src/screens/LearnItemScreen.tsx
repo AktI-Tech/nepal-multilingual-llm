@@ -1,37 +1,74 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React from 'react';
+import { Audio } from 'expo-av';
+import React, { useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 import { BigButton, Body, Card, Chip, Screen, Title } from '../components/ui';
+import { usePack } from '../context/PackContext';
 import { useSession } from '../context/SessionContext';
-import { sortedItems } from '../data/demoPack';
 import { colors, spacing } from '../theme';
 import type { RootStackParamList } from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'LearnItem'>;
 
 export function LearnItemScreen({ navigation, route }: Props) {
-  const items = sortedItems();
-  const item = items.find((i) => i.id === route.params.itemId) ?? items[0];
+  const { activeItems, audioUrlForItem } = usePack();
+  const item =
+    activeItems.find((i) => i.id === route.params.itemId) ?? activeItems[0];
   const index = route.params.index;
-  const next = items[index + 1];
-  const { markPracticed, progress } = useSession();
+  const next = activeItems[index + 1];
+  const { markPracticed, progress, apiKey } = useSession();
   const practiced = progress.practicedItemIds.includes(item.id);
+  const [playError, setPlayError] = useState<string | null>(null);
+
+  const playSeed = async () => {
+    setPlayError(null);
+    const url = audioUrlForItem(item);
+    if (!url) {
+      setPlayError('No seed audio for this card.');
+      return;
+    }
+    try {
+      const headers: Record<string, string> = {};
+      if (apiKey) headers['X-API-Key'] = apiKey;
+      // expo-av can play remote URIs; if API key required, fetch as local may fail —
+      // try direct URI first (open local dev has no key).
+      const { sound } = await Audio.Sound.createAsync(
+        { uri: url, headers },
+        { shouldPlay: true }
+      );
+      sound.setOnPlaybackStatusUpdate((status) => {
+        if (!status.isLoaded) return;
+        if (status.didJustFinish) {
+          void sound.unloadAsync();
+        }
+      });
+    } catch (e) {
+      setPlayError(e instanceof Error ? e.message : 'Playback failed');
+    }
+  };
 
   return (
     <Screen>
       <Chip
-        label={`Card ${index + 1} of ${items.length}${practiced ? ' · practiced' : ''}`}
+        label={`Card ${index + 1} of ${activeItems.length}${
+          practiced ? ' · practiced' : ''
+        }${item.source === 'remote' ? ' · remote pack' : ''}`}
       />
       <Title>{item.meaning.ne}</Title>
       <Card>
         <Text style={styles.en}>{item.meaning.en}</Text>
         <Body>Provisional text: {item.provisional_text}</Body>
-        <Body>Tags: {item.tags.join(', ')}</Body>
-        <Body>
-          No seed audio in the demo pack yet. In a real track you would hear a
-          model speaker here, then record yourself.
-        </Body>
+        <Body>Tags: {item.tags.join(', ') || '—'}</Body>
+        {playError ? (
+          <Text style={{ color: colors.danger }}>{playError}</Text>
+        ) : null}
       </Card>
+
+      {item.seed_audio_clip_id ? (
+        <BigButton label="Play seed audio" onPress={() => void playSeed()} />
+      ) : (
+        <Body>No seed audio yet (demo pack or unpromoted item).</Body>
+      )}
 
       <BigButton
         label="Mark practiced"
