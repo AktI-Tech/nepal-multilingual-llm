@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     api_title: str = "Nepal Oral Backbone API"
-    api_version: str = "0.2.0"
+    api_version: str = "0.3.0"
 
     # Platform-level key (optional). If set, grants admin across orgs.
     api_key: str = ""
@@ -37,3 +37,4 @@ settings.data_dir.mkdir(parents=True, exist_ok=True)
 (settings.data_dir / "audio").mkdir(parents=True, exist_ok=True)
 (settings.data_dir / "meta").mkdir(parents=True, exist_ok=True)
 (settings.data_dir / "orgs").mkdir(parents=True, exist_ok=True)
+(settings.data_dir / "packs").mkdir(parents=True, exist_ok=True)

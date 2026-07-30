@@ -6,29 +6,107 @@ export type UploadResult = {
   review_status: string;
   audio_sha256: string;
   received_at: string;
+  org_id?: string;
 };
 
 export type HealthResult = {
   status: string;
   version: string;
   clip_count: number;
+  storage_backend?: string;
+};
+
+export type RemotePackListItem = {
+  id: string;
+  org_id: string;
+  track_id: string;
+  title: string;
+  version: string;
+  published: boolean;
+  item_count: number;
+  updated_at: string;
+};
+
+export type RemotePackItem = {
+  id: string;
+  kind: string;
+  meaning_ne: string;
+  meaning_en: string;
+  provisional_text: string;
+  tags: string[];
+  license: 'private' | 'research' | 'open';
+  variety_id: string | null;
+  source_clip_id: string | null;
+  seed_audio_clip_id: string | null;
+  sort_index: number;
+};
+
+export type RemotePack = {
+  id: string;
+  org_id: string;
+  track_id: string;
+  title: string;
+  version: string;
+  published: boolean;
+  items: RemotePackItem[];
+  updated_at: string;
 };
 
 function joinUrl(base: string, path: string): string {
   return `${base.replace(/\/+$/, '')}${path}`;
 }
 
+function authHeaders(apiKey?: string): Record<string, string> {
+  const headers: Record<string, string> = { Accept: 'application/json' };
+  if (apiKey) headers['X-API-Key'] = apiKey;
+  return headers;
+}
+
 export async function checkHealth(
   baseUrl: string,
   apiKey?: string
 ): Promise<HealthResult> {
-  const headers: Record<string, string> = { Accept: 'application/json' };
-  if (apiKey) headers['X-API-Key'] = apiKey;
-  const res = await fetch(joinUrl(baseUrl, '/health'), { headers });
+  const res = await fetch(joinUrl(baseUrl, '/health'), {
+    headers: authHeaders(apiKey),
+  });
   if (!res.ok) {
     throw new Error(`Health check failed (${res.status})`);
   }
   return (await res.json()) as HealthResult;
+}
+
+export async function listPacks(
+  baseUrl: string,
+  apiKey?: string
+): Promise<RemotePackListItem[]> {
+  const res = await fetch(joinUrl(baseUrl, '/v1/packs'), {
+    headers: authHeaders(apiKey),
+  });
+  if (!res.ok) {
+    throw new Error(`List packs failed (${res.status})`);
+  }
+  return (await res.json()) as RemotePackListItem[];
+}
+
+export async function fetchPack(
+  baseUrl: string,
+  orgId: string,
+  packId: string,
+  apiKey?: string
+): Promise<RemotePack> {
+  const res = await fetch(
+    joinUrl(baseUrl, `/v1/packs/${encodeURIComponent(orgId)}/${encodeURIComponent(packId)}`),
+    { headers: authHeaders(apiKey) }
+  );
+  if (!res.ok) {
+    throw new Error(`Fetch pack failed (${res.status})`);
+  }
+  return (await res.json()) as RemotePack;
+}
+
+/** Absolute URL for clip audio (app must send API key when required). */
+export function clipAudioUrl(baseUrl: string, clipId: string): string {
+  return joinUrl(baseUrl, `/v1/clips/${encodeURIComponent(clipId)}/audio`);
 }
 
 /**
@@ -41,7 +119,6 @@ export async function uploadClip(
 ): Promise<UploadResult> {
   const form = new FormData();
 
-  // React Native FormData file shape
   form.append('audio', {
     uri: clip.uri,
     name: `${clip.id}.m4a`,

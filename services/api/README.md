@@ -81,6 +81,16 @@ Metadata still lives on local disk (`data/meta`); only audio bytes go to the buc
 | GET | `/v1/clips` | Filter by review/license/track; org-scoped |
 | GET | `/v1/clips/{id}/audio` | Stream audio |
 | PATCH | `/v1/clips/{id}/review` | Reviewer+ |
+| POST | `/v1/clips/{id}/promote` | Approved clip → practice pack item |
+| GET | `/v1/packs` | List packs |
+| GET | `/v1/packs/{org_id}/{pack_id}` | Full pack manifest for the app |
+
+### Promote → Learn loop
+
+1. Upload from the mobile app  
+2. In `/admin`, **Approve** the clip  
+3. **Promote to pack** or **Promote + publish**  
+4. In the app: **Practice packs (API)** → Load into Learn → play seed audio
 
 ## Smoke test
 

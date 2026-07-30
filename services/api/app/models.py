@@ -92,3 +92,54 @@ class MeResponse(BaseModel):
     role: str
     display_name: str
     key_label: str | None = None
+
+
+class PackItem(BaseModel):
+    id: str
+    kind: str = "word"
+    meaning_ne: str = ""
+    meaning_en: str = ""
+    provisional_text: str = ""
+    tags: list[str] = Field(default_factory=list)
+    license: License = "private"
+    variety_id: str | None = None
+    source_clip_id: str | None = None
+    seed_audio_clip_id: str | None = None
+    sort_index: int = 0
+
+
+class PackManifest(BaseModel):
+    schema_version: str = "1.0.0"
+    id: str
+    org_id: str
+    track_id: str
+    title: str
+    version: str = "0.1.0"
+    published: bool = False
+    items: list[PackItem] = Field(default_factory=list)
+    created_at: str
+    updated_at: str
+
+
+class PromoteRequest(BaseModel):
+    """Promote an approved clip into a practice pack item."""
+
+    pack_id: str | None = None
+    pack_title: str | None = None
+    meaning_ne: str | None = None
+    meaning_en: str | None = None
+    provisional_text: str | None = None
+    kind: str | None = None
+    tags: list[str] | None = None
+    publish: bool = False
+
+
+class PackListItem(BaseModel):
+    id: str
+    org_id: str
+    track_id: str
+    title: str
+    version: str
+    published: bool
+    item_count: int
+    updated_at: str

@@ -13,6 +13,7 @@ Expo (React Native) MVP for **mother-tongue practice + self/guardian recording**
 - Contribute hub: **respeak**, **teach a phrase**, guardian modes
 - Local queue: play / remove / clear / **export JSON**
 - **Upload to backbone API** (ping, upload pending, retry, status)
+- **Load practice packs** from API (promoted approved clips → Learn + seed audio)
 - About + Hugging Face dataset links
 
 ## Run

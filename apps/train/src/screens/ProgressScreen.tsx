@@ -2,8 +2,8 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { Body, Card, Chip, Screen, Subtitle, Title } from '../components/ui';
+import { usePack } from '../context/PackContext';
 import { useSession } from '../context/SessionContext';
-import { sortedItems } from '../data/demoPack';
 import { colors, spacing } from '../theme';
 import type { RootStackParamList } from '../types';
 
@@ -11,7 +11,7 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Progress'>;
 
 export function ProgressScreen(_props: Props) {
   const { progress, clips, varietyId } = useSession();
-  const items = sortedItems();
+  const { activeItems, packLabel } = usePack();
   const practiced = new Set(progress.practicedItemIds);
   const rate =
     progress.quizAttempts === 0
@@ -22,23 +22,19 @@ export function ProgressScreen(_props: Props) {
     <Screen style={{ paddingBottom: 0 }}>
       <Chip label={`Variety: ${varietyId}`} />
       <Title>Your progress</Title>
-      <Subtitle>Local only — not synced to the cloud yet.</Subtitle>
+      <Subtitle>{packLabel} · local only</Subtitle>
       <Card>
-        <Body>Cards practiced: {practiced.size} / {items.length}</Body>
+        <Body>
+          Cards practiced: {practiced.size} / {activeItems.length}
+        </Body>
         <Body>
           Quiz: {progress.quizCorrect} correct of {progress.quizAttempts} (
           {rate})
         </Body>
         <Body>Recordings in queue: {clips.length}</Body>
-        <Body>
-          By mode:{' '}
-          {(['self', 'guardian', 'respeak', 'teach', 'story'] as const)
-            .map((m) => `${m}=${clips.filter((c) => c.mode === m).length}`)
-            .join(' · ')}
-        </Body>
       </Card>
       <FlatList
-        data={items}
+        data={activeItems}
         keyExtractor={(i) => i.id}
         contentContainerStyle={{ paddingBottom: spacing.xl }}
         renderItem={({ item }) => (

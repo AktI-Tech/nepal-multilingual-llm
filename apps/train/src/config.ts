@@ -16,7 +16,7 @@ export const HF_DATASET_URLS = {
 } as const;
 
 export const APP_NAME = 'Nepal Oral Train';
-export const APP_VERSION = '0.3.0';
+export const APP_VERSION = '0.4.0';
 
 /** Default API for emulator / same machine. Override in Queue if needed. */
 export const DEFAULT_API_BASE_URL = 'http://127.0.0.1:8001';

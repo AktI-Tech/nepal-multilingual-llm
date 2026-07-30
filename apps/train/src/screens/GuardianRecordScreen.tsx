@@ -2,7 +2,8 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useState } from 'react';
 import { Text } from 'react-native';
 import { BigButton, Body, Card, Chip, Screen, Subtitle, Title } from '../components/ui';
-import { DEMO_TRACK, sortedItems } from '../data/demoPack';
+import { usePack } from '../context/PackContext';
+import { DEMO_TRACK } from '../data/demoPack';
 import { useSession } from '../context/SessionContext';
 import { useRecorder } from '../hooks/useRecorder';
 import { colors } from '../theme';
@@ -11,7 +12,8 @@ import type { RootStackParamList } from '../types';
 type Props = NativeStackScreenProps<RootStackParamList, 'GuardianRecord'>;
 
 export function GuardianRecordScreen({ navigation }: Props) {
-  const items = sortedItems();
+  const { activeItems } = usePack();
+  const items = activeItems;
   const { speakerConsented, speakerLicense, addClip } = useSession();
   const { isRecording, lastUri, error, start, stop, play } = useRecorder();
   const [index, setIndex] = useState(0);

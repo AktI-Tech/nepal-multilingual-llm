@@ -2,20 +2,20 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { Screen, Subtitle, Title } from '../components/ui';
-import { sortedItems } from '../data/demoPack';
+import { usePack } from '../context/PackContext';
 import { colors, spacing } from '../theme';
 import type { RootStackParamList } from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Phrasebook'>;
 
 export function PhrasebookScreen(_props: Props) {
-  const items = sortedItems();
+  const { activeItems, packLabel } = usePack();
   return (
     <Screen style={{ paddingBottom: 0 }}>
       <Title>Phrasebook</Title>
-      <Subtitle>Offline list — provisional spellings labeled as demo.</Subtitle>
+      <Subtitle>{packLabel}</Subtitle>
       <FlatList
-        data={items}
+        data={activeItems}
         keyExtractor={(i) => i.id}
         contentContainerStyle={{ paddingBottom: spacing.xl }}
         renderItem={({ item }) => (
